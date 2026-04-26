@@ -1,605 +1,1255 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ripon Kumar Das — Electrical Engineer</title>
 
-  <title>Ripon Kumar Das</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            volt: '#C8FF00',
+            carbon: '#0a0a0a',
+            steel: '#1a1a2e',
+            slate2: '#16213e',
+            copper: '#e07b39',
+            fog: '#a0a9b8',
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    :root {
+      --volt: #C8FF00;
+      --carbon: #0a0a0a;
+      --steel: #1a1a2e;
+      --copper: #e07b39;
+      --fog: #a0a9b8;
+    }
 
-  <!-- =======================================================
-  * Template Name: iPortfolio - v3.6.0
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--carbon);
+      color: #e8eaf0;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    #cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--volt);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .1s ease;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(200,255,0,.5);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all .18s ease;
+    }
+    a:hover ~ #cursor-ring, button:hover ~ #cursor-ring { transform: scale(1.8); border-color: var(--volt); }
+
+    /* ── Noise Overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    #mainNav {
+      background: rgba(10,10,10,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200,255,0,.1);
+      z-index: 1000;
+    }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--fog) !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .4rem .9rem !important;
+      transition: color .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--volt) !important; }
+    .nav-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .12em;
+      color: #fff !important;
+    }
+    .nav-brand span { color: var(--volt); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,255,0,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,255,0,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 30s linear infinite;
+    }
+    @keyframes gridDrift { to { background-position: 60px 60px; } }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,255,0,.07) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity:.5; transform: scale(1); } 50% { opacity:1; transform: scale(1.1); } }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      color: var(--volt);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: .9;
+      letter-spacing: .03em;
+    }
+    .hero-name .accent { color: var(--volt); }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--fog);
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-stat {
+      border-left: 2px solid var(--volt);
+      padding-left: 1rem;
+    }
+    .hero-stat .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: #fff;
+    }
+    .hero-stat .lbl {
+      font-size: .7rem;
+      color: var(--fog);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .btn-volt {
+      background: var(--volt);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .75rem 2rem;
+      border: none;
+      border-radius: 0;
+      transition: all .25s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .btn-volt:hover { background: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--volt); }
+    .btn-outline-volt {
+      background: transparent;
+      color: var(--volt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .74rem 2rem;
+      border: 1.5px solid var(--volt);
+      border-radius: 0;
+      transition: all .25s;
+    }
+    .btn-outline-volt:hover { background: var(--volt); color: #000; transform: translate(-2px,-2px); box-shadow: 4px 4px 0 rgba(200,255,0,.3); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    }
+    .scroll-indicator span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--fog);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--volt), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.3; height:30px} 50%{opacity:1; height:55px} }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--volt);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+    .divider-volt {
+      width: 60px; height: 3px;
+      background: var(--volt);
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--steel); position: relative; }
+    .about-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(200,255,0,.1);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--volt);
+    }
+    .info-row {
+      display: flex; gap: .75rem; align-items: flex-start;
+      padding: .6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row i { color: var(--volt); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+    .info-row .info-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--fog);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      min-width: 70px;
+    }
+    .info-row .info-val { font-size: .92rem; color: #e8eaf0; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--carbon); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--volt), rgba(200,255,0,.1));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot {
+      position: absolute; left: -2.42rem; top: .4rem;
+      width: 14px; height: 14px;
+      background: var(--volt);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--volt), 0 0 20px rgba(200,255,0,.4);
+    }
+    .tl-company {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--volt);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .tl-role {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .04em;
+      line-height: 1.1;
+    }
+    .tl-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--fog);
+      letter-spacing: .08em;
+    }
+    .tl-bullets { margin-top: .8rem; list-style: none; padding: 0; }
+    .tl-bullets li {
+      padding: .3rem 0 .3rem 1.2rem;
+      position: relative;
+      font-size: .9rem;
+      color: #c0c6d4;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--volt);
+      font-size: .7rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--steel); }
+    .skill-category {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(200,255,0,.08);
+      padding: 1.5rem;
+      transition: border-color .3s, transform .3s;
+    }
+    .skill-category:hover { border-color: rgba(200,255,0,.35); transform: translateY(-4px); }
+    .skill-cat-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--volt);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .skill-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: #c0c6d4;
+      background: rgba(200,255,0,.06);
+      border: 1px solid rgba(200,255,0,.15);
+      padding: .25rem .75rem;
+      margin: .25rem .2rem;
+      letter-spacing: .05em;
+      transition: all .2s;
+    }
+    .skill-tag:hover { background: var(--volt); color: #000; border-color: var(--volt); }
+
+    /* Progress bars */
+    .skill-bar-wrap { margin-bottom: .9rem; }
+    .skill-bar-label { display: flex; justify-content: space-between; font-size: .8rem; margin-bottom: .3rem; }
+    .skill-bar-label span:first-child { color: #d0d5e0; }
+    .skill-bar-label span:last-child { color: var(--volt); font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
+    .skill-bar-track {
+      height: 4px;
+      background: rgba(255,255,255,.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--volt), #90c400);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications { background: var(--carbon); }
+    .cert-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(200,255,0,.08);
+      padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--volt);
+      transition: width .4s ease;
+    }
+    .cert-card:hover::after { width: 100%; }
+    .cert-card:hover { border-color: rgba(200,255,0,.3); transform: translateY(-3px); }
+    .cert-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,255,0,.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cert-icon i { color: var(--volt); font-size: 1.2rem; }
+    .cert-name { font-weight: 500; font-size: .95rem; }
+    .cert-org { font-size: .8rem; color: var(--fog); margin-top: .2rem; }
+    .cert-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      color: var(--volt);
+      letter-spacing: .08em;
+      margin-top: .4rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--steel); }
+    .edu-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(200,255,0,.08);
+      padding: 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: all .3s;
+    }
+    .edu-card:hover { border-color: rgba(200,255,0,.3); }
+    .edu-card .degree {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .04em;
+    }
+    .edu-card .institution { color: var(--volt); font-size: .88rem; }
+    .edu-card .gpa {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      color: var(--fog);
+      margin-top: .3rem;
+    }
+    .edu-card .year {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: rgba(200,255,0,.12);
+      letter-spacing: .05em;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--carbon); }
+    .contact-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(200,255,0,.08);
+      padding: 2rem;
+      text-align: center;
+      transition: all .3s;
+    }
+    .contact-card:hover { border-color: rgba(200,255,0,.3); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+    .contact-card i {
+      font-size: 1.8rem;
+      color: var(--volt);
+      margin-bottom: 1rem;
+    }
+    .contact-card .ctitle { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--fog); letter-spacing: .15em; text-transform: uppercase; }
+    .contact-card .cval { font-size: .9rem; color: #e8eaf0; margin-top: .4rem; word-break: break-all; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(200,255,0,.08);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    footer p { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--fog); letter-spacing: .08em; }
+    footer span { color: var(--volt); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .stagger-1 { transition-delay: .1s; }
+    .stagger-2 { transition-delay: .2s; }
+    .stagger-3 { transition-delay: .3s; }
+    .stagger-4 { transition-delay: .4s; }
+
+    /* Profile image frame */
+    .profile-frame {
+      position: relative;
+      display: inline-block;
+    }
+    .profile-frame img {
+      width: 280px; height: 320px;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(20%) contrast(1.05);
+      display: block;
+    }
+    .profile-frame::before {
+      content: '';
+      position: absolute; top: -12px; left: -12px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--volt);
+      z-index: -1;
+    }
+    .profile-frame::after {
+      content: attr(data-title);
+      position: absolute; bottom: -1px; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
+      padding: 1.5rem .8rem .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--volt);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* Floating badge */
+    .badge-volt {
+      background: var(--volt);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .08em;
+      padding: .3rem .7rem;
+      border-radius: 0;
+    }
+
+    /* Nav highlight active section */
+    .section-dot {
+      width: 6px; height: 6px;
+      background: var(--volt);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 6px var(--volt);
+    }
+
+    /* Extra-curricular */
+    #extracurricular { background: var(--steel); }
+    .extra-item {
+      display: flex; gap: 1rem; align-items: center;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(200,255,0,.07);
+      transition: all .25s;
+    }
+    .extra-item:hover { border-color: rgba(200,255,0,.3); transform: translateX(6px); }
+    .extra-item i { color: var(--volt); font-size: 1.3rem; flex-shrink: 0; }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .profile-frame img { width: 200px; height: 230px; }
+      .hero-name { font-size: 3.5rem; }
+    }
+  </style>
 </head>
-
 <body>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+<!-- Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Ripon Kumar Das</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://twitter.com/Ripon_Nirjhor" class="twitter"><i class="bx bxl-twitter"></i></a>
-	  <a href="https://www.linkedin.com/in/riponkumardas/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://www.facebook.com/ripon.kumar.566" class="facebook"><i class="bx bxl-facebook"></i></a>
-          <a href="https://www.instagram.com/riponkumardas92/" class="instagram"><i class="bx bxl-instagram"></i></a>
-          <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
-          
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
+<!-- ─────────────── NAVBAR ─────────────── -->
+<nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand nav-brand" href="#hero">RKD<span>.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
     </div>
-  </header><!-- End Header -->
+  </div>
+</nav>
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Ripon Kumar Das</h1>
-      <p>I'm <span class="typed" data-typed-items="Engineer, Developer, Designer, Freelancer, Photographer"></span></p>
+<!-- ─────────────── HERO ─────────────── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="container position-relative" style="z-index:2; padding-top:90px;">
+    <div class="row align-items-center min-vh-100 g-5">
+      <!-- Text -->
+      <div class="col-lg-7 animate__animated animate__fadeInLeft">
+        <div class="hero-eyebrow mb-3">
+          <span class="section-dot"></span>Electrical Engineer · Bangladesh
+        </div>
+        <h1 class="hero-name mb-3">
+          RIPON<br><span class="accent">KUMAR</span><br>DAS
+        </h1>
+        <p class="hero-title mb-4">
+          HT/LT Power Systems · Industrial Automation · Safety Compliance
+        </p>
+        <p class="mb-5" style="color:var(--fog); font-size:.95rem; max-width:520px; line-height:1.75;">
+          Results-driven engineer with <strong style="color:#fff;">13+ years</strong> of progressive experience
+          in industrial operations, power distribution, and compliance management across garment, medical,
+          and industrial sectors.
+        </p>
+
+        <!-- Stats -->
+        <div class="d-flex gap-4 flex-wrap mb-5">
+          <div class="hero-stat">
+            <div class="num">13+</div>
+            <div class="lbl">Years<br>Experience</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">4</div>
+            <div class="lbl">Companies<br>Served</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">99%</div>
+            <div class="lbl">System<br>Uptime</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">0</div>
+            <div class="lbl">Audit<br>Non-conformity</div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#contact" class="btn-volt">Hire Me</a>
+          <a href="#experience" class="btn-outline-volt">View Work</a>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="col-lg-5 d-flex justify-content-center animate__animated animate__fadeInRight">
+        <div class="profile-frame" data-title="⚡ Electrical Engineer">
+          <!-- SVG placeholder portrait since no image file available -->
+          <svg width="280" height="320" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <rect width="280" height="320" fill="#12122a"/>
+            <!-- subtle circuit lines -->
+            <line x1="0" y1="60" x2="80" y2="60" stroke="rgba(200,255,0,.15)" stroke-width="1"/>
+            <line x1="80" y1="60" x2="80" y2="30" stroke="rgba(200,255,0,.15)" stroke-width="1"/>
+            <circle cx="80" cy="30" r="3" fill="none" stroke="rgba(200,255,0,.25)" stroke-width="1.5"/>
+            <line x1="200" y1="280" x2="280" y2="280" stroke="rgba(200,255,0,.15)" stroke-width="1"/>
+            <line x1="200" y1="280" x2="200" y2="310" stroke="rgba(200,255,0,.15)" stroke-width="1"/>
+            <circle cx="200" cy="310" r="3" fill="none" stroke="rgba(200,255,0,.25)" stroke-width="1.5"/>
+            <!-- lightning bolt center -->
+            <g transform="translate(100, 100)">
+              <polygon points="50,0 20,55 45,55 30,120 80,45 52,45" fill="rgba(200,255,0,.18)" stroke="rgba(200,255,0,.5)" stroke-width="2"/>
+            </g>
+            <!-- initials -->
+            <text x="140" y="250" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="52" fill="rgba(200,255,0,.12)" letter-spacing="8">RKD</text>
+            <!-- Bottom label -->
+            <rect x="0" y="285" width="280" height="35" fill="rgba(0,0,0,.6)"/>
+            <text x="14" y="307" font-family="JetBrains Mono, monospace" font-size="9" fill="#C8FF00" letter-spacing="2">ELECTRICAL ENGINEER</text>
+          </svg>
+        </div>
+      </div>
     </div>
-  </section><!-- End Hero -->
+  </div>
 
-  <main id="main">
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>About</h2>
-          <p>Experienced Electrical Engineer with over 13 years of expertise in industrial maintenance, electrical system design, and project management. Skilled in ensuring safety, efficiency, and quality compliance while leading projects from planning to completion. Proficient in AutoCAD, MS Project, and BIM 360 with a strong focus on reliability and performance improvement.</p>
+<!-- ─────────────── ABOUT ─────────────── -->
+<section id="about" class="py-5 py-lg-6" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 fade-up">
+        <div class="section-label mb-2">01 / About</div>
+        <h2 class="section-title mb-3">WHO I<br><span style="color:var(--volt)">AM</span></h2>
+        <div class="divider-volt mb-4"></div>
+        <p style="color:var(--fog); line-height:1.85; font-size:.95rem;">
+          I am a results-driven Electrical Engineer based in Gazipur, Bangladesh,
+          specializing in HT/LT power systems, industrial maintenance, and electrical safety
+          compliance for large-scale operations. With a track record of zero-defect audit outcomes
+          and 99%+ system uptime, I bridge deep technical expertise with effective team leadership.
+        </p>
+        <p style="color:var(--fog); line-height:1.85; font-size:.95rem;" class="mt-3">
+          My career spans garment manufacturing, hospital infrastructure, and fertilizer production —
+          each demanding environment sharpening my ability to diagnose, design, and deliver.
+        </p>
+        <div class="mt-4 d-flex gap-3">
+          <span class="badge-volt">RSC Compliant</span>
+          <span class="badge-volt">NIRAPON Certified</span>
         </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Engineer, Designer &amp; Web Developer.</h3>
-           
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>26 December 1992</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span><a href="https://ripon007.github.io/mywebsite/"target="_self">www.riponkumardas.xyz</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Occupation:</strong> <span>Work at <a href="https://norbangroup.com/"target="blank">Norban Group</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Sirajganj, Bangladesh</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>32 Years</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>B.Sc in Electrical & Electronic Engineering</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Cell:</strong> <span>+880 1762 761512</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>E-mail:</strong> <span>ripon.spi007@gmail.com</span></li>
-                </ul>
-              </div>
-            </div>
-          
-          </div>
-        </div>
-
       </div>
-    </section><!-- End About Section -->
-
- 
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Skills</h2>
-          <p>More than 13 years of engineering experience with strong analytical skills and a broad range of computer knowledge in <a href="https://kyamch.org/newsite/" target="blank">Khwaja Yunus Ali Medical College & Hospital,</a> <a href="https://ripon007.github.io/mywebsite/" target="_self"> Syed Spinning & Cotton Mills Ltd. </a> and <a href="https://norbangroup.com/" target="blank">Norban Comtex Ltd.</a>.</p>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">Industrial Engineering Operations & Maintenance<i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+      <div class="col-lg-7 fade-up stagger-2">
+        <div class="about-card">
+          <h5 class="section-label mb-4" style="font-size:.75rem;">Personal Information</h5>
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="info-row">
+                <i class="bi bi-person-fill"></i>
+                <div>
+                  <div class="info-label">Name</div>
+                  <div class="info-val">Ripon Kumar Das</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-calendar3"></i>
+                <div>
+                  <div class="info-label">D.O.B</div>
+                  <div class="info-val">26 December 1992</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-geo-alt-fill"></i>
+                <div>
+                  <div class="info-label">Location</div>
+                  <div class="info-val">Gazipur, Bangladesh</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-globe2"></i>
+                <div>
+                  <div class="info-label">Nationality</div>
+                  <div class="info-val">Bangladeshi</div>
+                </div>
               </div>
             </div>
-
-            <div class="progress">
-              <span class="skill">AutoCAD<i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="col-md-6">
+              <div class="info-row">
+                <i class="bi bi-telephone-fill"></i>
+                <div>
+                  <div class="info-label">Phone</div>
+                  <div class="info-val">+880 1762-761512</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-envelope-fill"></i>
+                <div>
+                  <div class="info-label">Email</div>
+                  <div class="info-val" style="font-size:.82rem;">ripon.spi007@gmail.com</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-heart-fill"></i>
+                <div>
+                  <div class="info-label">Status</div>
+                  <div class="info-val">Married</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="bi bi-droplet-fill" style="color:#e63946;"></i>
+                <div>
+                  <div class="info-label">Blood</div>
+                  <div class="info-val">O(+)</div>
+                </div>
               </div>
             </div>
-
-            <div class="progress">
-              <span class="skill">MS Office 365<i class="val">95%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">Web Desing <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">WordPress/CMS <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Graphic & Motion Design<i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Skills Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>Electrical Engineer with 13+ years’ experience in industrial maintenance, electrical design, and renewable energy. Skilled in project management, AutoCAD, BIM 360 & MS Project, with proven success in improving energy efficiency and ensuring safety & quality compliance. Strong record of delivering large-scale projects on time and within budget.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Summary</h3>
-            <div class="resume-item pb-0">
-              <h4>Ripon Kumar Das</h4>
-              
-              <ul>
-                <li>Sirajganj, Bangladesh</li>
-                <li>+880 1762 761 512</li>
-                <li>ripon.spi007@gmail.com</li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>B.Sc in Electrical and Electronics Engineering</h4>
-              <h5>CGPA: 3.54 (2021 - 2025)</h5>
-              <p><em><a href="https://pundrauniversity.ac.bd/" target="blank">Pundra University of Science & Technology, Bogura</a></em></p>
-              <p>The Pundra University of Science & Technology will have a transformative impact on national development and beyond through excellence in higher education and research. It will gain national and global recognition attracting scholars from all parts of the world.</p>
-            </div>
-
-            <div class="resume-item">
-              <h4>diploma in electronics engineering</h4>
-              <h5>CGPA: 3.57 (2007 - 2011)</h5>
-              <p><em><a href="https://www.spisg.gov.bd/" target="blank">Sirajganj Polytechnic Institute, Sirajganj</a></em></p>
-              <p>To provide quality education, teaching & learning. To ensure human resource development to meet the challenge of the current and future technology. To strive for industries/employers satisfaction & earn their confidence. To ensure sustainable development in TVET sector.</p>
-            </div>
-
-		  <div class="resume-item">
-              <h4>secondary school certificate (ssc)</h4>
-              <h5>GPA: 4.41 (2005 - 2007)</h5>
-              <p><em><a href="https://sirajganjtsc.gov.bd/" target="blank">Sirajganj Technical School and College, Sirajganj</a></em></p>
-              <p>Sirajganj Technical School and College is located in the central city of Sirajganj district, which was established in 1966 under the Directorate of Technical Education, Ministry of Education.</p>
-            </div>
-
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Sub Assistant Engineer</h4>
-              <h5>2022 - Present</h5>
-              <p><em><a href="https://www.norbangroup.com/"target="blank">Norban Comtex Ltd.</a>, Kashimpur, Gazipur</em></p>
-		           
-              <ul>
-
-                <li>Oversees industrial engineering operations, maintenance, efficiency, safety, design, execution and compliance while managing projects, documentation, and coordination across teams.</li>
-               
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Sub Assistant Engineer</h4>
-              <h5>2016 - 2022</h5>
-              <p><em><a href="https://ripon007.github.io/mywebsite/" target="_self">Syed Spinning & Cotton Mills Ltd.</a>, Shialkol, Sirajganj</em></p>
-              <ul>
-
-                <li>Oversees industrial engineering operations, maintenance, efficiency, safety, design, execution and compliance while managing projects, documentation, and coordination across teams.</li>
-                
-              </ul>
-            </div>
-			   <div class="resume-item">
-              <h4>Sub Assistant Engineer</h4>
-              <h5>2014 - 2016</h5>
-              <p><em><a href="https://kyamch.org/" target="blank">Khwaja Yunus Ali Medical College & Hospital</a>, Enayetpur, Sirajganj</em></p>
-              <ul>
-
-                <li>Handles electrical maintenance, safety, reporting, and support to the senior engineer.</li>
-              </ul>
-			  </div>
-
-			  <div class="resume-item">
-              <h4>Sub Assistant Engineer (Outsourcing-oriented)</h4>
-              <h5>2012 - 2014</h5>
-              <p><em><a href="https://jfcl.gov.bd/" target="blank">Jamuna Fertilizer Company Limited</a>, Jamalpur</em></p>
-              <ul>
-              <li>Handles electrical maintenance, safety, reporting, and support to the senior engineer.</li>
-              </ul>
-			  </div>
-
-			  
           </div>
         </div>
       </div>
-    </section><!-- End Resume Section -->
+    </div>
+  </div>
+</section>
 
-	
+<!-- ─────────────── EXPERIENCE ─────────────── -->
+<section id="experience" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">02 / Experience</div>
+        <h2 class="section-title">WORK<br><span style="color:var(--volt)">HISTORY</span></h2>
+        <div class="divider-volt mt-3"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-10 offset-lg-1">
+        <div class="timeline">
 
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio (Under Construction...)</h2>
-          <p></p>
-        </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-card">Card</li>
-              <li data-filter=".filter-web">Web</li>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tl-company">Norban Comtex Ltd. (Norban Group) · Kashimpur, Gazipur</div>
+            <div class="tl-role">Assistant Engineer – Electrical</div>
+            <div class="tl-period mt-1">September 2022 – Present</div>
+            <ul class="tl-bullets mt-3">
+              <li>Supervise HT/LT transformers, PFI panels, MDB, and sub-distribution boards ensuring 99%+ system uptime.</li>
+              <li>Design Single Line Diagrams (SLD) and electrical layouts using AutoCAD in compliance with RSC and NIRAPON standards.</li>
+              <li>Lead electrical safety audits with zero non-conformity records, managing all compliance documentation.</li>
+              <li>Conduct routine inspections, preventive maintenance schedules, and root-cause analysis for electrical failures.</li>
+              <li>Coordinate with contractors and consultants for electrical system upgrades and new installations.</li>
             </ul>
           </div>
-        </div>
 
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tl-company">Syed Spinning & Cotton Mills Ltd. · Shialkol, Sirajganj</div>
+            <div class="tl-role">Sub-Assistant Engineer – Electrical</div>
+            <div class="tl-period mt-1">March 2016 – August 2022 <span style="color:var(--fog);"> · 6 yrs 5 mos</span></div>
+            <ul class="tl-bullets mt-3">
+              <li>Managed day-to-day industrial electrical maintenance of HT/LT systems, transformers, and control panels.</li>
+              <li>Executed electrical design, wiring installation, and development of motor control systems.</li>
+              <li>Performed troubleshooting of complex electrical faults across production machinery.</li>
+              <li>Prepared technical documentation including maintenance logs, inspection reports, and BoQ.</li>
+            </ul>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tl-company">Khwaja Yunus Ali Medical College and Hospital · Enayetpur, Sirajganj</div>
+            <div class="tl-role">Sub-Assistant Engineer – Electrical</div>
+            <div class="tl-period mt-1">March 2014 – August 2016 <span style="color:var(--fog);"> · 2 yrs 6 mos</span></div>
+            <ul class="tl-bullets mt-3">
+              <li>Maintained critical electrical systems in a hospital environment including backup generators, UPS, and LT distribution.</li>
+              <li>Coordinated with consultants and contractors to ensure uninterrupted power supply to medical facilities.</li>
+              <li>Prepared electrical documentation and compliance reports.</li>
+            </ul>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tl-company">Jamuna Fertilizer Company Limited · Jamalpur</div>
+            <div class="tl-role">Sub-Assistant Engineer – Electrical (Outsourcing)</div>
+            <div class="tl-period mt-1">February 2012 – February 2014 <span style="color:var(--fog);"> · 2 yrs</span></div>
+            <ul class="tl-bullets mt-3">
+              <li>Performed regular inspection and maintenance of electrical lines, switches, motors, and industrial devices.</li>
+              <li>Responded to emergency breakdowns and ensured minimal production downtime.</li>
+              <li>Maintained documentation of electrical work orders and maintenance records.</li>
+            </ul>
           </div>
 
         </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-	
-	
-
-    <!-- ======= Services Section ======= -->
-    <section id="services" class="services">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Frinds Blog</h2>
-          <p>It would be quite helpful</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-            <div class="icon"><i class="bi bi-briefcase"></i></div>
-            <h4 class="title"><a href="https://drive.google.com/drive/folders/1Kw8PGkiqMiOanBYAZi_0AEPIDe74CeW8?usp=sharing" target="blank">University Lecture Sheets</a></h4>
-            <p class="description">Here is found all of the lecture sheets of 1st semester (EEE)</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon"><i class="bi bi-card-checklist"></i></div>
-            <h4 class="title"><a href="">Under Construction</a></h4>
-            <p class="description"></p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon"><i class="bi bi-bar-chart"></i></div>
-            <h4 class="title"><a href="">Under Construction</a></h4>
-            <p class="description"></p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon"><i class="bi bi-binoculars"></i></div>
-            <h4 class="title"><a href="">Under Construction</a></h4>
-            <p class="description"></p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon"><i class="bi bi-brightness-high"></i></div>
-            <h4 class="title"><a href="">Under Construction</a></h4>
-            <p class="description"></p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-calendar4-week"></i></div>
-            <h4 class="title"><a href="">Under Construction</a></h4>
-            <p class="description"></p>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Services Section -->
-
-         
-
-            
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Contact</h2>
-          
-        </div>
-
-        <div class="row" data-aos="fade-in">
-
-          <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>S.S Road, Sirajganj</p>
-              </div>
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>ripon.spi007@gmail.com</p>
-              </div>
-
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+880 1762 761512</p>
-              </div>
-
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7263.864624798832!2d89.70469279999999!3d24.453133600000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1635397995461!5m2!1sen!2sbd"" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
-            </div>
-
-          </div>
-
-          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="form-group col-md-6">
-                  <label for="name">Your Name</label>
-                  <input type="text" name="name" class="form-control" id="name" required>
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="name">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="name">Subject</label>
-                <input type="text" class="form-control" name="subject" id="subject" required>
-              </div>
-              <div class="form-group">
-                <label for="name">Message</label>
-                <textarea class="form-control" name="message" rows="10" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>2026</span></strong>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
-        Designed by <a href="http://riponkumardas.xyz/">Ripon Kumar Das</a>
       </div>
     </div>
-  </footer><!-- End  Footer -->
+  </div>
+</section>
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<!-- ─────────────── SKILLS ─────────────── -->
+<section id="skills" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">03 / Skills</div>
+        <h2 class="section-title">TECHNICAL<br><span style="color:var(--volt)">EXPERTISE</span></h2>
+        <div class="divider-volt mt-3"></div>
+      </div>
+    </div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <div class="row g-4">
+      <!-- Core Skills bars -->
+      <div class="col-lg-6 fade-up">
+        <div class="skill-category h-100">
+          <div class="skill-cat-title"><i class="bi bi-lightning-charge-fill me-2"></i>Core Engineering Skills</div>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>HT/LT Power Systems</span><span>96%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="96"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Transformer Maintenance</span><span>94%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="94"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>PFI Panels / MDB / SDB</span><span>93%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="93"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>SLD Design & Electrical Layouts</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>RSC / NIRAPON Compliance</span><span>95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Motor Control Systems</span><span>87%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Preventive Maintenance</span><span>92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+          </div>
+        </div>
+      </div>
 
+      <!-- Software Tags + Other -->
+      <div class="col-lg-6 fade-up stagger-2">
+        <div class="skill-category mb-4">
+          <div class="skill-cat-title"><i class="bi bi-cpu-fill me-2"></i>Software & Tools</div>
+          <div>
+            <span class="skill-tag">AutoCAD Electrical</span>
+            <span class="skill-tag">MS Visio (Expert)</span>
+            <span class="skill-tag">MS Project (Expert)</span>
+            <span class="skill-tag">MS Office Suite</span>
+            <span class="skill-tag">MATLAB</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML / CSS / JS</span>
+            <span class="skill-tag">PHP</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-title"><i class="bi bi-people-fill me-2"></i>Professional Competencies</div>
+          <div>
+            <span class="skill-tag">Field Team Leadership</span>
+            <span class="skill-tag">Project Coordination</span>
+            <span class="skill-tag">Technical Documentation</span>
+            <span class="skill-tag">BoQ Preparation</span>
+            <span class="skill-tag">Audit & Compliance</span>
+            <span class="skill-tag">Root-Cause Analysis</span>
+            <span class="skill-tag">Emergency Response</span>
+            <span class="skill-tag">Contractor Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── CERTIFICATIONS ─────────────── -->
+<section id="certifications" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">04 / Certifications</div>
+        <h2 class="section-title">TRAINING &<br><span style="color:var(--volt)">CERTIFICATIONS</span></h2>
+        <div class="divider-volt mt-3"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="cert-card h-100">
+          <div class="cert-icon"><i class="bi bi-tools"></i></div>
+          <div>
+            <div class="cert-name">Industrial Electrical Installation & Maintenance</div>
+            <div class="cert-org">Gazipur Automation Technology, Gazipur</div>
+            <div class="cert-date">June – August 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up stagger-2">
+        <div class="cert-card h-100">
+          <div class="cert-icon"><i class="bi bi-shield-fill-check"></i></div>
+          <div>
+            <div class="cert-name">Electrical Safety & Compliance</div>
+            <div class="cert-org">Bangladesh Fire Service & Civil Defence</div>
+            <div class="cert-date">21 – 23 May 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up stagger-3">
+        <div class="cert-card h-100">
+          <div class="cert-icon"><i class="bi bi-pencil-square"></i></div>
+          <div>
+            <div class="cert-name">AutoCAD Electrical</div>
+            <div class="cert-org">Engineering CAD Institute, Sirajganj</div>
+            <div class="cert-date">May – June 2016</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── EDUCATION ─────────────── -->
+<section id="education" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">05 / Education</div>
+        <h2 class="section-title">ACADEMIC<br><span style="color:var(--volt)">CREDENTIALS</span></h2>
+        <div class="divider-volt mt-3"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div class="edu-card h-100">
+          <div class="year">2025</div>
+          <div class="section-label mb-2"><i class="bi bi-mortarboard-fill me-1"></i>BSc Degree</div>
+          <div class="degree">BSc. in Electrical &amp; Electronic Engineering</div>
+          <div class="institution mt-1">Pundra University of Science and Technology (PUB)</div>
+          <div style="font-size:.8rem; color:var(--fog); margin-top:.2rem;">Bogura, Bangladesh</div>
+          <div class="gpa mt-2">CGPA: 3.54 / 4.00 &nbsp;·&nbsp; July 2021 – June 2025</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 fade-up stagger-2">
+        <div class="edu-card h-100">
+          <div class="year">2011</div>
+          <div class="section-label mb-2"><i class="bi bi-award-fill me-1"></i>Diploma</div>
+          <div class="degree">Diploma in Electronic Engineering</div>
+          <div class="institution mt-1">Sirajganj Polytechnic Institute</div>
+          <div style="font-size:.8rem; color:var(--fog); margin-top:.2rem;">Sirajganj, Bangladesh</div>
+          <div class="gpa mt-2">CGPA: 3.57 / 4.00 &nbsp;·&nbsp; 2011</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 fade-up stagger-3">
+        <div class="edu-card h-100">
+          <div class="year">2007</div>
+          <div class="section-label mb-2"><i class="bi bi-journal-text me-1"></i>SSC</div>
+          <div class="degree">Secondary School Certificate</div>
+          <div class="institution mt-1">Sirajganj Technical School &amp; College</div>
+          <div style="font-size:.8rem; color:var(--fog); margin-top:.2rem;">Sirajganj, Bangladesh</div>
+          <div class="gpa mt-2">GPA: 4.41 / 5.00 &nbsp;·&nbsp; 2007</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── EXTRA-CURRICULAR ─────────────── -->
+<section id="extracurricular" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">06 / Beyond Work</div>
+        <h2 class="section-title">EXTRA<br><span style="color:var(--volt)">CURRICULAR</span></h2>
+        <div class="divider-volt mt-3"></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 fade-up">
+        <div class="extra-item">
+          <i class="bi bi-mic-fill"></i>
+          <div>
+            <div style="font-weight:500;">Executive Member – Varsity Debating Society & Career Club</div>
+            <div style="font-size:.82rem; color:var(--fog); margin-top:.2rem;">Active participant in university leadership and career development programs.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up stagger-1">
+        <div class="extra-item">
+          <i class="bi bi-laptop-fill"></i>
+          <div>
+            <div style="font-weight:500;">ICT Trainer – Local Technical Institute</div>
+            <div style="font-size:.82rem; color:var(--fog); margin-top:.2rem;">Trained students in ICT fundamentals, bridging technology education in rural communities.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up stagger-2">
+        <div class="extra-item">
+          <i class="bi bi-trophy-fill" style="color:#f4c542;"></i>
+          <div>
+            <div style="font-weight:500;">Captain – Varsity Cricket Team</div>
+            <div style="font-size:.82rem; color:var(--fog); margin-top:.2rem;">Two-time tournament champion. Led team strategy, morale, and field operations.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up stagger-3">
+        <div class="extra-item">
+          <i class="bi bi-people-fill"></i>
+          <div>
+            <div style="font-weight:500;">Volunteer – Varsity Debating Society Annual Programs</div>
+            <div style="font-size:.82rem; color:var(--fog); margin-top:.2rem;">Organized and facilitated annual debate programs and campus events.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── CONTACT ─────────────── -->
+<section id="contact" style="padding: 6rem 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col fade-up">
+        <div class="section-label mb-2">07 / Contact</div>
+        <h2 class="section-title">GET IN<br><span style="color:var(--volt)">TOUCH</span></h2>
+        <div class="divider-volt mt-3 mb-3"></div>
+        <p style="color:var(--fog); max-width:480px; font-size:.95rem;">
+          Available for new opportunities, collaborations, and engineering consultations.
+          Reach out through any of the channels below.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 col-sm-6 fade-up">
+        <div class="contact-card">
+          <i class="bi bi-telephone-fill"></i>
+          <div class="ctitle">Phone</div>
+          <div class="cval">+880 1762-761512</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 fade-up stagger-1">
+        <div class="contact-card">
+          <i class="bi bi-envelope-fill"></i>
+          <div class="ctitle">Email</div>
+          <div class="cval" style="font-size:.82rem;">ripon.spi007@gmail.com</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 fade-up stagger-2">
+        <div class="contact-card">
+          <a href="https://linkedin.com/in/riponkumardas" target="_blank" style="text-decoration:none; color:inherit;">
+            <i class="bi bi-linkedin" style="color:var(--volt);"></i>
+            <div class="ctitle">LinkedIn</div>
+            <div class="cval" style="font-size:.82rem;">linkedin.com/in/riponkumardas</div>
+          </a>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 fade-up stagger-3">
+        <div class="contact-card">
+          <i class="bi bi-geo-alt-fill"></i>
+          <div class="ctitle">Location</div>
+          <div class="cval">Gazipur, Bangladesh</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- References -->
+    <div class="row mt-5 g-4">
+      <div class="col-12 fade-up">
+        <div class="section-label mb-4">References</div>
+      </div>
+      <div class="col-md-6 fade-up">
+        <div class="about-card">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:.04em;">Musfique Adnan</div>
+          <div style="color:var(--volt); font-size:.85rem; margin:.2rem 0 .8rem;">AGM, Norban Group · Gulshan-1, Dhaka</div>
+          <div class="info-row">
+            <i class="bi bi-telephone-fill"></i>
+            <div><div class="info-val">+880 1755-511837</div></div>
+          </div>
+          <div class="info-row">
+            <i class="bi bi-envelope-fill"></i>
+            <div><div class="info-val" style="font-size:.85rem;">adnan@norbangroup.com</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up stagger-2">
+        <div class="about-card">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:.04em;">Amrito Biswas</div>
+          <div style="color:var(--volt); font-size:.85rem; margin:.2rem 0 .8rem;">CEO, MV Construction Ltd. · S.S Road, Sirajganj</div>
+          <div class="info-row">
+            <i class="bi bi-telephone-fill"></i>
+            <div><div class="info-val">+880 1748-972727</div></div>
+          </div>
+          <div class="info-row">
+            <i class="bi bi-envelope-fill"></i>
+            <div><div class="info-val" style="font-size:.85rem;">amritobiswas27@gmail.com</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────────── FOOTER ─────────────── -->
+<footer>
+  <p>Designed &amp; built for <span>Ripon Kumar Das</span> · Electrical Engineer · Bangladesh</p>
+  <p class="mt-1" style="font-size:.65rem;">⚡ All rights reserved <span>2026</span></p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── Custom Cursor ──
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  dot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * .12;
+  ringY += (mouseY - ringY) * .12;
+  ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Enlarge ring on interactive
+document.querySelectorAll('a, button, .cert-card, .contact-card, .skill-tag, .extra-item').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.style.transform += ' scale(1.8)');
+  el.addEventListener('mouseleave', () => {});
+});
+
+// ── Intersection Observer for fade-up & timeline ──
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up, .timeline-item').forEach(el => fadeObserver.observe(el));
+
+// ── Skill bar animation ──
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const skillSection = document.getElementById('skills');
+if(skillSection) barObserver.observe(skillSection);
+
+// ── Active nav link on scroll ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if(l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+
+// ── Navbar shrink ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.style.padding = window.scrollY > 50 ? '.3rem 0' : '.6rem 0';
+});
+
+// ── Hero typewriter for title ──
+const titles = [
+  'HT/LT Power Systems Engineer',
+  'Industrial Maintenance Expert',
+  'Electrical Safety Specialist',
+  'AutoCAD SLD Designer',
+];
+let tIdx = 0, cIdx = 0, deleting = false;
+const titleEl = document.querySelector('.hero-title');
+if(titleEl) {
+  function typeIt() {
+    const word = titles[tIdx];
+    if(!deleting) {
+      titleEl.textContent = word.substring(0, cIdx + 1);
+      cIdx++;
+      if(cIdx === word.length) { deleting = true; setTimeout(typeIt, 2200); return; }
+    } else {
+      titleEl.textContent = word.substring(0, cIdx - 1);
+      cIdx--;
+      if(cIdx === 0) { deleting = false; tIdx = (tIdx + 1) % titles.length; }
+    }
+    setTimeout(typeIt, deleting ? 45 : 80);
+  }
+  setTimeout(typeIt, 1200);
+}
+</script>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
